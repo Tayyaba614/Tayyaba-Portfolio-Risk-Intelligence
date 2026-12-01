@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tayyaba | Portfolio Risk Intelligence</title>
+
+    <meta name="description"
+        content="Advanced Portfolio Risk Intelligence dashboard with portfolio analytics, risk metrics, asset allocation and performance visualization.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="Style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+
+            <div class="brand-info">
+                <h2>Risk Intelligence</h2>
+                <span>PORTFOLIO ANALYTICS</span>
+            </div>
+
+            <button class="sidebar-close" id="sidebarClose">×</button>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">TI</div>
+
+            <div>
+                <strong>Tayyaba's Workspace</strong>
+                <small>Analytics Workspace</small>
+            </div>
+
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-item active"
+                data-section="overview">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="#portfolio" class="nav-item"
+                data-section="portfolio">
+                <span class="nav-icon">◈</span>
+                <span>Portfolio</span>
+            </a>
+
+            <a href="#analytics" class="nav-item"
+                data-section="analytics">
+                <span class="nav-icon">⌁</span>
+                <span>Analytics</span>
+            </a>
+
+            <a href="#risk" class="nav-item"
+                data-section="risk">
+                <span class="nav-icon">⬡</span>
+                <span>Risk Intelligence</span>
+            </a>
+
+            <a href="#reports" class="nav-item"
+                data-section="reports">
+                <span class="nav-icon">▤</span>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <a href="#assets" class="nav-item"
+                data-section="assets">
+                <span class="nav-icon">◫</span>
+                <span>Assets</span>
+            </a>
+
+            <a href="#activity" class="nav-item"
+                data-section="activity">
+                <span class="nav-icon">◷</span>
+                <span>Activity</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-status">
+            <div class="status-icon">✓</div>
+
+            <div>
+                <strong>System Operational</strong>
+                <small>All modules available</small>
+            </div>
+
+            <span class="live-dot"></span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">T</div>
+
+            <div class="profile-details">
+                <strong>Tayyaba</strong>
+                <small>Dashboard Administrator</small>
+            </div>
+
+            <button class="profile-menu">•••</button>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <strong>Overview</strong>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="system-pill">
+                    <span class="live-dot"></span>
+                    Live Dashboard
+                </div>
+
+                <button class="header-icon" id="refreshButton"
+                    title="Refresh Dashboard">
+                    ↻
+                </button>
+
+                <button class="header-icon" id="themeToggle"
+                    title="Toggle Theme">
+                    ◐
+                </button>
+
+                <div class="header-avatar">T</div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- PAGE TITLE -->
+            <section class="page-heading">
+
+                <div>
+                    <div class="eyebrow">FINANCIAL INTELLIGENCE</div>
+
+                    <h1>Portfolio Overview</h1>
+
+                    <p>
+                        Monitor portfolio performance, evaluate risk
+                        and explore financial insights.
+                    </p>
+                </div>
+
+                <div class="heading-actions">
+
+                    <button class="btn-secondary" id="exportButton">
+                        ↓ Export Data
+                    </button>
+
+                    <button class="btn-primary" id="reportButton">
+                        + Generate Report
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- KPI CARDS -->
+            <section class="kpi-grid">
+
+                <article class="kpi-card">
+
+                    <div class="kpi-top">
+                        <span>Total Portfolio Value</span>
+                        <span class="kpi-icon purple">◈</span>
+                    </div>
+
+                    <h2 id="totalPortfolio">$125,000</h2>
+
+                    <div class="kpi-bottom">
+                        <span class="positive" id="portfolioChange">
+                            +8.42%
+                        </span>
+                        <span>vs. previous period</span>
+                    </div>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <div class="kpi-top">
+                        <span>Total Return</span>
+                        <span class="kpi-icon green">↗</span>
+                    </div>
+
+                    <h2 id="totalReturn">+$12,450</h2>
+
+                    <div class="kpi-bottom">
+                        <span class="positive">+12.45%</span>
+                        <span>Overall performance</span>
+                    </div>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <div class="kpi-top">
+                        <span>Portfolio Risk Score</span>
+                        <span class="kpi-icon orange">⬡</span>
+                    </div>
+
+                    <h2 id="riskScore">42 <small>/ 100</small></h2>
+
+                    <div class="kpi-bottom">
+                        <span class="risk-medium">Moderate Risk</span>
+                        <span>Risk assessment</span>
+                    </div>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <div class="kpi-top">
+                        <span>Volatility</span>
+                        <span class="kpi-icon blue">⌁</span>
+                    </div>
+
+                    <h2 id="volatility">14.82%</h2>
+
+                    <div class="kpi-bottom">
+                        <span>Annualized</span>
+                        <span>Portfolio metric</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- PERFORMANCE AND ALLOCATION -->
+            <section class="dashboard-grid">
+
+                <article class="panel performance-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Portfolio Performance</h3>
+                            <p>Portfolio value over time</p>
+                        </div>
+
+                        <select id="performanceRange"
+                            class="chart-select">
+                            <option value="1M">1 Month</option>
+                            <option value="3M">3 Months</option>
+                            <option value="6M">6 Months</option>
+                            <option value="1Y" selected>1 Year</option>
+                        </select>
+
+                    </div>
+
+                    <div class="performance-summary">
+                        <h2 id="performanceValue">$125,000</h2>
+                        <span class="positive">↗ 8.42%</span>
+                    </div>
+
+                    <div class="chart-container large-chart">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel allocation-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Asset Allocation</h3>
+                            <p>Portfolio distribution</p>
+                        </div>
+
+                        <button class="panel-menu">•••</button>
+
+                    </div>
+
+                    <div class="chart-container allocation-chart">
+                        <canvas id="allocationChart"></canvas>
+                    </div>
+
+                    <div id="allocationLegend" class="allocation-legend"></div>
+
+                </article>
+
+            </section>
+
+            <!-- ANALYTICS ROW -->
+            <section class="dashboard-grid analytics-grid">
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Risk Analysis</h3>
+                            <p>Risk distribution by category</p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container risk-chart">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Returns vs Volatility</h3>
+                            <p>Performance and risk relationship</p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container scatter-chart">
+                        <canvas id="volatilityChart"></canvas>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- PORTFOLIO ASSETS -->
+            <section class="panel asset-panel" id="assets">
+
+                <div class="panel-header asset-header">
+
+                    <div>
+                        <h3>Portfolio Assets</h3>
+                        <p>Asset overview and performance metrics</p>
+                    </div>
+
+                    <div class="asset-controls">
+
+                        <input type="search"
+                            id="assetSearch"
+                            placeholder="Search assets...">
+
+                        <select id="assetFilter">
+                            <option value="all">All Categories</option>
+                            <option value="stocks">Stocks</option>
+                            <option value="bonds">Bonds</option>
+                            <option value="crypto">Crypto</option>
+                            <option value="cash">Cash</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="asset-table">
+
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Category</th>
+                                <th>Value</th>
+                                <th>Allocation</th>
+                                <th>Return</th>
+                                <th>Risk</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="assetTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- BOTTOM GRID -->
+            <section class="dashboard-grid bottom-grid">
+
+                <!-- RISK METRICS -->
+                <article class="panel metrics-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Risk Metrics</h3>
+                            <p>Key portfolio risk indicators</p>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-metric-list">
+
+                        <div class="risk-metric">
+                            <div>
+                                <span>Value at Risk (95%)</span>
+                                <small>Estimated potential loss</small>
+                            </div>
+                            <strong id="varValue">-$4,250</strong>
+                        </div>
+
+                        <div class="risk-metric">
+                            <div>
+                                <span>Maximum Drawdown</span>
+                                <small>Peak-to-trough decline</small>
+                            </div>
+                            <strong id="drawdownValue">-8.24%</strong>
+                        </div>
+
+                        <div class="risk-metric">
+                            <div>
+                                <span>Sharpe Ratio</span>
+                                <small>Risk-adjusted return</small>
+                            </div>
+                            <strong id="sharpeValue">1.42</strong>
+                        </div>
+
+                        <div class="risk-metric">
+                            <div>
+                                <span>Beta</span>
+                                <small>Market sensitivity</small>
+                            </div>
+                            <strong id="betaValue">0.86</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ACTIVITY -->
+                <article class="panel activity-panel" id="activity">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Recent Activity</h3>
+                            <p>Dashboard activity log</p>
+                        </div>
+
+                    </div>
+
+                    <div id="activityList" class="activity-list"></div>
+
+                </article>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                <div>
+                    <span class="live-dot"></span>
+                    All systems operational
+                </div>
+
+                <span>
+                    Portfolio Risk Intelligence
+                    <span id="footerYear"></span>
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT MODULES -->
+<script src="data.js"></script>
+<script src="utils.js"></script>
+<script src="analytics.js"></script>
+<script src="charts.js"></script>
+<script src="portfolio.js"></script>
+<script src="risk.js"></script>
+<script src="script.js"></script>
+
+</body>
+                                                          </html>
