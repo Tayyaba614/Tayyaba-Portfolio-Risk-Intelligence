@@ -1,50 +1,38 @@
-/* =========================================================
-   TAYYABA — PORTFOLIO RISK INTELLIGENCE
-   Premium FinTech Dashboard | Theme v2.0
-   ========================================================= */
-
-/* ---------- 01. DESIGN TOKENS ---------- */
+/* ==========================================================
+   PORTFOLIO RISK INTELLIGENCE
+   GRAPHITE INSTITUTIONAL UI
+   Premium Financial Analytics Theme
+   ========================================================== */
 
 :root {
-    --bg: #080d18;
-    --bg-secondary: #0c1424;
-    --panel: #101b2d;
-    --panel-hover: #142239;
+    --bg: #090b0f;
+    --bg-2: #0e1117;
+    --surface: #13171e;
+    --surface-2: #181d25;
+    --surface-3: #1c222b;
 
-    --primary: #23c8b5;
-    --primary-soft: rgba(35, 200, 181, 0.12);
-    --primary-glow: rgba(35, 200, 181, 0.18);
+    --gold: #c6a96b;
+    --gold-light: #dfc58b;
+    --gold-dim: rgba(198,169,107,.13);
 
-    --blue: #5a8cff;
-    --purple: #9b8cff;
+    --white: #f0f1f3;
+    --silver: #b7bdc7;
+    --muted: #777f8c;
 
-    --success: #36d399;
-    --warning: #f5b942;
-    --danger: #ff647c;
+    --green: #77c6a1;
+    --red: #d77b82;
+    --blue: #8eaed7;
 
-    --text: #edf3fc;
-    --text-secondary: #a2b2c8;
-    --text-muted: #6e809a;
+    --line: rgba(255,255,255,.075);
+    --line-gold: rgba(198,169,107,.28);
 
-    --border: rgba(153, 176, 210, 0.12);
-    --border-strong: rgba(153, 176, 210, 0.2);
+    --radius: 7px;
+    --radius-lg: 11px;
 
-    --radius-sm: 10px;
-    --radius-md: 15px;
-    --radius-lg: 20px;
-
-    --shadow:
-        0 12px 35px rgba(0, 0, 0, 0.20);
-
-    --transition:
-        0.25s ease;
-
-    --font:
-        Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    --shadow: 0 15px 35px rgba(0,0,0,.25);
 }
 
-
-/* ---------- 02. GLOBAL RESET ---------- */
+/* ================= BODY ================= */
 
 * {
     box-sizing: border-box;
@@ -55,828 +43,565 @@ html {
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: var(--font);
-    color: var(--text);
-
     background:
         radial-gradient(
-            ellipse at 10% 0%,
-            rgba(35, 200, 181, 0.055),
-            transparent 35%
+            circle at 85% 0%,
+            rgba(198,169,107,.035),
+            transparent 30%
         ),
-        radial-gradient(
-            ellipse at 90% 10%,
-            rgba(90, 140, 255, 0.06),
-            transparent 32%
-        ),
-        var(--bg);
+        var(--bg) !important;
 
-    font-size: 14px;
-    line-height: 1.6;
-    letter-spacing: 0.1px;
+    color: var(--white) !important;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
+    font-size: 13px;
+    letter-spacing: .15px;
 }
 
-button,
-input,
-select,
-textarea {
-    font-family: inherit;
+/* ================= GLOBAL TEXT ================= */
+
+h1, h2, h3, h4, h5 {
+    color: var(--white) !important;
+    font-weight: 600 !important;
+    letter-spacing: -.35px;
 }
 
-button {
-    cursor: pointer;
+h1 {
+    font-size: 30px !important;
+    letter-spacing: -1px !important;
 }
 
-a {
+h2 {
+    font-size: 22px !important;
+}
+
+h3 {
+    font-size: 16px !important;
+}
+
+p, span, label {
     color: inherit;
-    text-decoration: none;
 }
 
-img {
-    max-width: 100%;
+small,
+.subtitle,
+.muted {
+    color: var(--muted) !important;
 }
 
-::selection {
-    color: #ffffff;
-    background: rgba(35, 200, 181, 0.35);
-}
-
-
-/* ---------- 03. SCROLLBAR ---------- */
-
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: #0a1220;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #253650;
-    border-radius: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #3b5578;
-}
-
-
-/* ---------- 04. SIDEBAR ---------- */
+/* ================= SIDEBAR ================= */
 
 .sidebar,
-aside {
-    background: #0b1423;
-    border-right: 1px solid var(--border);
-}
-
-.sidebar {
-    backdrop-filter: blur(18px);
+aside,
+[class*="sidebar"] {
+    background: #0c0f14 !important;
+    border-right: 1px solid var(--line) !important;
 }
 
 .sidebar a,
-.sidebar button,
 aside a,
-aside button {
-    transition: var(--transition);
+[class*="sidebar"] a {
+    display: flex;
+    align-items: center;
+
+    color: #939ba7 !important;
+
+    padding: 11px 14px;
+    margin: 3px 8px;
+
+    border-radius: 5px !important;
+    border: 1px solid transparent !important;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: .2s ease;
 }
 
 .sidebar a:hover,
-aside a:hover {
-    color: var(--primary);
+aside a:hover,
+[class*="sidebar"] a:hover {
+    color: var(--white) !important;
+    background: #171b22 !important;
 }
 
-.sidebar .active,
 .sidebar a.active,
-aside a.active {
-    background: var(--primary-soft);
-    color: var(--primary);
-    border-color: rgba(35, 200, 181, 0.2);
+aside a.active,
+.sidebar .active,
+[class*="sidebar"] a.active {
+    color: var(--gold-light) !important;
+
+    background: var(--gold-dim) !important;
+
+    border-left: 2px solid var(--gold) !important;
+    border-radius: 3px !important;
 }
 
-.sidebar a.active::before {
-    background: var(--primary);
-}
-
-
-/* ---------- 05. HEADER / TOPBAR ---------- */
+/* ================= TOP BAR ================= */
 
 header,
 .topbar,
-.header,
-.dashboard-header {
-    background: rgba(11, 19, 33, 0.78);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(18px);
+[class*="header"] {
+    background: rgba(12,15,20,.96) !important;
+    border-bottom: 1px solid var(--line) !important;
 }
 
 header h1,
-.header h1,
-.dashboard-header h1 {
-    color: var(--text);
-    font-weight: 700;
-    letter-spacing: -0.6px;
+.topbar h1 {
+    font-weight: 650 !important;
 }
 
-header p,
-.header p {
-    color: var(--text-secondary);
-}
-
-
-/* ---------- 06. MAIN LAYOUT ---------- */
+/* ================= MAIN CONTENT ================= */
 
 main,
 .main-content,
 .dashboard-content {
-    color: var(--text);
+    background: transparent !important;
 }
 
 section {
-    scroll-margin-top: 90px;
+    scroll-margin-top: 80px;
 }
 
-.container,
-.dashboard-container {
-    max-width: 1600px;
-}
-
-
-/* ---------- 07. CARDS ---------- */
+/* ================= PANEL DESIGN ================= */
 
 .card,
+.panel,
+.widget,
 .metric-card,
 .stat-card,
 .chart-card,
-.panel,
-.widget,
 [class*="card"] {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(17, 29, 47, 0.96),
-            rgba(13, 23, 38, 0.96)
-        );
+    background: var(--surface) !important;
 
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius) !important;
 
-    box-shadow: var(--shadow);
+    box-shadow: none !important;
 
     transition:
-        border-color var(--transition),
-        transform var(--transition),
-        box-shadow var(--transition);
+        border-color .2s ease,
+        background .2s ease;
 }
 
 .card:hover,
+.panel:hover,
+.widget:hover,
 .metric-card:hover,
 .stat-card:hover,
-.chart-card:hover,
-.panel:hover,
-.widget:hover {
-    border-color: rgba(35, 200, 181, 0.22);
-
-    box-shadow:
-        0 14px 40px rgba(0, 0, 0, 0.24),
-        0 0 0 1px rgba(35, 200, 181, 0.035);
-
-    transform: translateY(-2px);
+.chart-card:hover {
+    background: var(--surface-2) !important;
+    border-color: rgba(198,169,107,.18) !important;
+    transform: none !important;
 }
 
-
-/* ---------- 08. METRIC CARDS ---------- */
+/* ================= KPI CARDS ================= */
 
 .metric-card,
 .stat-card {
     position: relative;
+    padding: 20px !important;
     overflow: hidden;
 }
 
-.metric-card::after,
-.stat-card::after {
+.metric-card::before,
+.stat-card::before {
     content: "";
+    display: block;
+
     position: absolute;
+    left: 0;
+    top: 0;
 
-    width: 120px;
-    height: 120px;
+    width: 100%;
+    height: 1px;
 
-    right: -50px;
-    top: -50px;
-
-    background: radial-gradient(
-        circle,
-        var(--primary-glow),
-        transparent 70%
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
     );
 
-    pointer-events: none;
+    opacity: .45;
 }
 
 .metric-card h2,
-.stat-card h2,
 .metric-card h3,
+.stat-card h2,
 .stat-card h3 {
-    color: var(--text);
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-
-.metric-card p,
-.stat-card p,
-.metric-card small,
-.stat-card small {
-    color: var(--text-secondary);
+    color: var(--white) !important;
 }
 
 .metric-card .value,
 .stat-card .value {
-    font-size: clamp(22px, 3vw, 32px);
-    font-weight: 750;
+    font-size: 30px !important;
+    font-weight: 650 !important;
     letter-spacing: -1px;
-    color: var(--text);
+
+    color: var(--white) !important;
 }
 
-
-/* ---------- 09. TYPOGRAPHY ---------- */
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-    color: var(--text);
-    line-height: 1.35;
+.metric-card p,
+.stat-card p {
+    color: var(--muted) !important;
 }
 
-h1 {
-    font-size: clamp(25px, 3vw, 36px);
-    letter-spacing: -1.1px;
+/* ================= GOLD DATA ACCENT ================= */
+
+.gold,
+.highlight,
+.primary-text {
+    color: var(--gold-light) !important;
 }
 
-h2 {
-    font-size: 23px;
-    letter-spacing: -0.5px;
+.positive,
+.profit,
+.success {
+    color: var(--green) !important;
 }
 
-h3 {
-    font-size: 17px;
-    letter-spacing: -0.2px;
+.negative,
+.loss,
+.danger {
+    color: var(--red) !important;
 }
 
-p {
-    color: var(--text-secondary);
+/* ================= NAVIGATION / TABS ================= */
+
+/* Main navigation rows */
+nav {
+    background: transparent !important;
+    border-color: var(--line) !important;
 }
 
-small,
-.small,
-.muted,
-.subtitle {
-    color: var(--text-muted);
+/* Tab-like buttons */
+.tabs button,
+.tab button,
+.tab-button,
+.nav-tabs button,
+nav button {
+    background: transparent !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid transparent !important;
+    border-radius: 0 !important;
+
+    color: #858e9b !important;
+
+    padding: 12px 18px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    transition: .2s ease;
 }
 
-label {
-    color: var(--text-secondary);
-    font-weight: 500;
+.tabs button:hover,
+.tab button:hover,
+.tab-button:hover,
+.nav-tabs button:hover,
+nav button:hover {
+    color: var(--white) !important;
+    background: rgba(255,255,255,.025) !important;
 }
 
+.tabs button.active,
+.tab button.active,
+.tab-button.active,
+.nav-tabs button.active,
+nav button.active {
+    color: var(--gold-light) !important;
 
-/* ---------- 10. BUTTON SYSTEM ---------- */
+    border-bottom: 2px solid var(--gold) !important;
+    background: transparent !important;
+}
+
+/* ================= BUTTONS ================= */
 
 button,
 .btn,
 .button {
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    background: #191e26 !important;
 
-    background: #17253a;
-    color: var(--text);
+    color: var(--silver) !important;
 
-    transition:
-        background var(--transition),
-        border-color var(--transition),
-        transform var(--transition),
-        box-shadow var(--transition);
+    border: 1px solid var(--line) !important;
+    border-radius: 5px !important;
+
+    padding: 9px 14px !important;
+
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    box-shadow: none !important;
+    transition: .2s ease;
 }
 
 button:hover,
 .btn:hover,
 .button:hover {
-    background: #1c2e46;
-    border-color: rgba(35, 200, 181, 0.4);
+    background: #222933 !important;
+
+    color: var(--white) !important;
+
+    border-color: var(--line-gold) !important;
     transform: translateY(-1px);
 }
 
-button:active,
-.btn:active,
-.button:active {
-    transform: scale(0.98);
+button:active {
+    transform: translateY(0);
 }
 
-button:focus-visible,
-.btn:focus-visible,
-.button:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
+/* Primary actions */
+button.primary,
+.btn-primary,
+button[class*="primary"] {
+    background: var(--gold) !important;
+    color: #101216 !important;
+
+    border-color: var(--gold) !important;
 }
 
-.primary,
-.primary-btn,
-.btn-primary {
-    background: linear-gradient(
-        135deg,
-        #1eb8a7,
-        #15998f
-    );
-
-    color: #07151b;
-    font-weight: 700;
-    border: none;
+button.primary:hover,
+.btn-primary:hover,
+button[class*="primary"]:hover {
+    background: var(--gold-light) !important;
 }
 
-.primary:hover,
-.primary-btn:hover,
-.btn-primary:hover {
-    background: linear-gradient(
-        135deg,
-        #38d7c3,
-        #20b8aa
-    );
+/* ================= CHART PANELS ================= */
 
-    box-shadow:
-        0 6px 20px rgba(35, 200, 181, 0.18);
+.chart-card,
+.chart-container,
+.chart-wrapper {
+    background: var(--surface) !important;
 }
-
-
-/* ---------- 11. TABS ---------- */
-
-.tabs,
-.tab-list,
-.nav-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.tab,
-.tabs button,
-.tab-button,
-.nav-tabs button {
-    position: relative;
-
-    padding: 10px 16px;
-
-    background: transparent;
-    color: var(--text-secondary);
-
-    border: 1px solid transparent;
-    border-radius: 9px 9px 0 0;
-
-    font-weight: 600;
-}
-
-.tab:hover,
-.tabs button:hover,
-.tab-button:hover,
-.nav-tabs button:hover {
-    background: rgba(35, 200, 181, 0.06);
-    color: var(--text);
-}
-
-.tab.active,
-.tabs button.active,
-.tab-button.active,
-.nav-tabs button.active {
-    color: var(--primary);
-    background: var(--primary-soft);
-    border-color: rgba(35, 200, 181, 0.16);
-}
-
-.tab.active::after,
-.tab-button.active::after {
-    content: "";
-    position: absolute;
-
-    left: 12px;
-    right: 12px;
-    bottom: -1px;
-
-    height: 2px;
-
-    background: var(--primary);
-    border-radius: 5px;
-}
-
-
-/* ---------- 12. INPUTS & FILTERS ---------- */
-
-input,
-select,
-textarea {
-    width: 100%;
-
-    background: #0b1525;
-    color: var(--text);
-
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-
-    padding: 11px 13px;
-
-    outline: none;
-    transition: var(--transition);
-}
-
-input::placeholder,
-textarea::placeholder {
-    color: #6d7f98;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 3px rgba(35, 200, 181, 0.09);
-}
-
-select option {
-    background: #0d1828;
-    color: var(--text);
-}
-
-
-/* ---------- 13. TABLES ---------- */
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    color: var(--text);
-}
-
-thead {
-    background: #142238;
-}
-
-th {
-    padding: 14px 15px;
-
-    color: var(--text-secondary);
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-}
-
-td {
-    padding: 13px 15px;
-    border-bottom: 1px solid rgba(153, 176, 210, 0.07);
-}
-
-tbody tr {
-    transition: background var(--transition);
-}
-
-tbody tr:hover {
-    background: rgba(35, 200, 181, 0.035);
-}
-
-
-/* ---------- 14. BADGES ---------- */
-
-.badge,
-.status,
-.tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-
-    padding: 5px 9px;
-
-    border-radius: 30px;
-
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.success,
-.positive,
-.low-risk {
-    color: var(--success);
-    background: rgba(54, 211, 153, 0.09);
-}
-
-.warning,
-.moderate-risk {
-    color: var(--warning);
-    background: rgba(245, 185, 66, 0.09);
-}
-
-.danger,
-.negative,
-.high-risk {
-    color: var(--danger);
-    background: rgba(255, 100, 124, 0.09);
-}
-
-
-/* ---------- 15. CHART CONTAINERS ---------- */
 
 canvas {
     max-width: 100%;
 }
 
-.chart-container,
-.chart-wrapper {
-    position: relative;
+/* ================= TABLES ================= */
+
+table {
     width: 100%;
-    min-height: 280px;
+    border-collapse: collapse;
+    background: var(--surface) !important;
 }
 
-.chart-card h3 {
-    margin-bottom: 5px;
+thead {
+    background: #191e26 !important;
 }
 
-.chart-card p {
-    font-size: 13px;
+th {
+    color: #9da5b1 !important;
+
+    font-size: 10px !important;
+    font-weight: 650 !important;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    padding: 13px !important;
+
+    border-bottom: 1px solid var(--line) !important;
 }
 
+td {
+    color: #d1d5dc !important;
 
-/* ---------- 16. RISK INDICATORS ---------- */
+    padding: 12px 13px !important;
 
-.risk-indicator,
+    border-bottom: 1px solid rgba(255,255,255,.045) !important;
+}
+
+tbody tr:hover {
+    background: #191e26 !important;
+}
+
+/* ================= INPUTS ================= */
+
+input,
+select,
+textarea {
+    background: #10141b !important;
+    color: var(--white) !important;
+
+    border: 1px solid var(--line) !important;
+    border-radius: 5px !important;
+
+    padding: 10px 12px !important;
+
+    outline: none !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 2px rgba(198,169,107,.07) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #646d7a !important;
+}
+
+/* ================= BADGES ================= */
+
+.badge,
+.tag,
+.status {
+    border-radius: 4px !important;
+    padding: 5px 8px !important;
+
+    font-size: 10px !important;
+    font-weight: 650 !important;
+}
+
+.badge-success,
+.status-success,
+.low-risk {
+    color: var(--green) !important;
+    background: rgba(119,198,161,.09) !important;
+}
+
+.badge-warning,
+.status-warning,
+.medium-risk {
+    color: var(--gold-light) !important;
+    background: rgba(198,169,107,.09) !important;
+}
+
+.badge-danger,
+.status-danger,
+.high-risk {
+    color: var(--red) !important;
+    background: rgba(215,123,130,.09) !important;
+}
+
+/* ================= RISK METRICS ================= */
+
+.risk-card,
+.risk-metric {
+    background: #151a21 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 7px !important;
+}
+
+.risk-card h3,
+.risk-metric h3 {
+    color: var(--silver) !important;
+}
+
 .risk-score {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 12px;
-    padding: 8px 12px;
-
-    font-weight: 750;
+    color: var(--gold-light) !important;
+    font-weight: 700 !important;
 }
 
-.risk-low {
-    background: rgba(54, 211, 153, 0.1);
-    color: var(--success);
+/* ================= DIVIDERS ================= */
+
+hr {
+    border: none !important;
+    border-top: 1px solid var(--line) !important;
 }
 
-.risk-medium {
-    background: rgba(245, 185, 66, 0.1);
-    color: var(--warning);
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
 }
 
-.risk-high {
-    background: rgba(255, 100, 124, 0.1);
-    color: var(--danger);
+::-webkit-scrollbar-track {
+    background: #0c0f14;
 }
 
-
-/* ---------- 17. PROGRESS BARS ---------- */
-
-progress,
-.progress {
-    width: 100%;
-    height: 8px;
-    border-radius: 30px;
-    overflow: hidden;
+::-webkit-scrollbar-thumb {
+    background: #333943;
+    border-radius: 5px;
 }
 
-progress::-webkit-progress-bar {
-    background: #1a2940;
-    border-radius: 30px;
+::-webkit-scrollbar-thumb:hover {
+    background: #555e6b;
 }
 
-progress::-webkit-progress-value {
-    background: linear-gradient(
-        90deg,
-        #1bb5a4,
-        #45d6c0
-    );
+/* ================= ANIMATION ================= */
 
-    border-radius: 30px;
-}
-
-
-/* ---------- 18. REPORT AREA ---------- */
-
-.report-card,
-.report-panel {
-    background: linear-gradient(
-        145deg,
-        #111e31,
-        #0c1626
-    );
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 22px;
-}
-
-.report-card h3,
-.report-panel h3 {
-    margin-top: 0;
-}
-
-
-/* ---------- 19. TOOLTIP ---------- */
-
-[title] {
-    cursor: help;
-}
-
-
-/* ---------- 20. ICONS ---------- */
-
-.icon,
-svg {
-    transition: color var(--transition);
-}
-
-.icon:hover {
-    color: var(--primary);
-}
-
-
-/* ---------- 21. MODALS ---------- */
-
-.modal,
-.dialog,
-.popup {
-    background: #101b2d;
-    color: var(--text);
-
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-
-    box-shadow:
-        0 25px 80px rgba(0, 0, 0, 0.5);
-}
-
-
-/* ---------- 22. ANIMATIONS ---------- */
-
-@keyframes fadeIn {
+@keyframes institutionalFade {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(5px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@keyframes softPulse {
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.72;
-    }
+main > section {
+    animation: institutionalFade .3s ease both;
 }
 
-.card,
-.metric-card,
-.chart-card {
-    animation: fadeIn 0.45s ease both;
-}
-
-
-/* ---------- 23. RESPONSIVE TABLET ---------- */
-
-@media (max-width: 1100px) {
-
-    h1 {
-        font-size: 28px;
-    }
-
-    .metric-card .value,
-    .stat-card .value {
-        font-size: 26px;
-    }
-
-}
-
-
-/* ---------- 24. RESPONSIVE MOBILE ---------- */
+/* ================= MOBILE ================= */
 
 @media (max-width: 768px) {
 
     body {
-        font-size: 13px;
+        font-size: 12px !important;
     }
 
     h1 {
-        font-size: 24px;
+        font-size: 23px !important;
     }
 
     h2 {
-        font-size: 20px;
+        font-size: 19px !important;
     }
 
-    h3 {
-        font-size: 16px;
+    .metric-card .value,
+    .stat-card .value {
+        font-size: 25px !important;
     }
 
-    .card,
-    .metric-card,
-    .stat-card,
-    .chart-card,
-    .panel {
-        border-radius: 13px;
-    }
-
+    nav,
     .tabs,
     .tab-list,
     .nav-tabs {
-        gap: 5px;
         overflow-x: auto;
-        flex-wrap: nowrap;
-    }
-
-    .tab,
-    .tabs button,
-    .tab-button,
-    .nav-tabs button {
         white-space: nowrap;
-        padding: 9px 12px;
-        font-size: 12px;
     }
 
     th,
     td {
-        padding: 10px;
-        font-size: 12px;
+        padding: 9px !important;
+        font-size: 11px !important;
     }
 
-    .chart-container,
-    .chart-wrapper {
-        min-height: 240px;
+    .card,
+    .metric-card,
+    .chart-card {
+        border-radius: 6px !important;
+    }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 21px !important;
+    }
+
+    .metric-card .value,
+    .stat-card .value {
+        font-size: 22px !important;
     }
 
     button,
     .btn,
     .button {
-        min-height: 38px;
+        padding: 8px 10px !important;
     }
 
-}
-
-
-/* ---------- 25. SMALL MOBILE ---------- */
-
-@media (max-width: 480px) {
-
-    .metric-card .value,
-    .stat-card .value {
-        font-size: 23px;
-    }
-
-    .report-card,
-    .report-panel {
-        padding: 15px;
-    }
-
-    input,
-    select,
-    textarea {
-        padding: 10px;
-    }
-
-    th,
-    td {
-        padding: 9px 8px;
-    }
-
-}
-
-
-/* ---------- 26. ACCESSIBILITY ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
-                          }
+   }
