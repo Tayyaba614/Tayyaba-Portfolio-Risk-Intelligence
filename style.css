@@ -1,39 +1,43 @@
-/* ==========================================================
-   PORTFOLIO RISK INTELLIGENCE
-   GRAPHITE INSTITUTIONAL UI
-   Premium Financial Analytics Theme
-   ========================================================== */
+/* ============================================================
+   TAYYABA | PORTFOLIO RISK INTELLIGENCE
+   MIDNIGHT EXECUTIVE — PREMIUM FINANCIAL UI
+   Theme: Navy / Slate / Electric Blue
+   ============================================================ */
 
+/* 01. DESIGN SYSTEM */
 :root {
-    --bg: #090b0f;
-    --bg-2: #0e1117;
-    --surface: #13171e;
-    --surface-2: #181d25;
-    --surface-3: #1c222b;
+    --bg: #080d16;
+    --bg-secondary: #0c1422;
+    --sidebar-bg: #0a111d;
 
-    --gold: #c6a96b;
-    --gold-light: #dfc58b;
-    --gold-dim: rgba(198,169,107,.13);
+    --surface: #101a2a;
+    --surface-2: #142135;
+    --surface-3: #19283e;
 
-    --white: #f0f1f3;
-    --silver: #b7bdc7;
-    --muted: #777f8c;
+    --primary: #5b9dff;
+    --primary-light: #8bbaff;
+    --primary-dark: #3279e4;
+    --primary-glow: rgba(91, 157, 255, .12);
 
-    --green: #77c6a1;
-    --red: #d77b82;
-    --blue: #8eaed7;
+    --text: #e8eef8;
+    --text-secondary: #a4b4ca;
+    --text-muted: #73849d;
 
-    --line: rgba(255,255,255,.075);
-    --line-gold: rgba(198,169,107,.28);
+    --success: #48c99a;
+    --warning: #e9b75d;
+    --danger: #ef7183;
 
-    --radius: 7px;
-    --radius-lg: 11px;
+    --border: rgba(148, 170, 201, .10);
+    --border-hover: rgba(91, 157, 255, .28);
 
-    --shadow: 0 15px 35px rgba(0,0,0,.25);
+    --radius: 9px;
+    --radius-sm: 6px;
+
+    --shadow: 0 10px 28px rgba(0, 0, 0, .16);
+    --transition: .22s ease;
 }
 
-/* ================= BODY ================= */
-
+/* 02. RESET */
 * {
     box-sizing: border-box;
 }
@@ -43,511 +47,459 @@ html {
 }
 
 body {
-    background:
-        radial-gradient(
-            circle at 85% 0%,
-            rgba(198,169,107,.035),
-            transparent 30%
-        ),
-        var(--bg) !important;
-
-    color: var(--white) !important;
+    margin: 0;
+    background: var(--bg) !important;
+    color: var(--text) !important;
     font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
     font-size: 13px;
-    letter-spacing: .15px;
+    line-height: 1.6;
 }
 
-/* ================= GLOBAL TEXT ================= */
+/* 03. MAIN BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
 
+    background:
+        radial-gradient(
+            ellipse at 75% 0%,
+            rgba(49, 104, 190, .09),
+            transparent 40%
+        );
+}
+
+/* 04. TYPOGRAPHY */
 h1, h2, h3, h4, h5 {
-    color: var(--white) !important;
-    font-weight: 600 !important;
-    letter-spacing: -.35px;
+    color: var(--text) !important;
+    font-family: inherit !important;
+    font-weight: 650 !important;
 }
 
 h1 {
-    font-size: 30px !important;
+    font-size: 29px !important;
     letter-spacing: -1px !important;
 }
 
 h2 {
-    font-size: 22px !important;
+    font-size: 21px !important;
+    letter-spacing: -.5px !important;
 }
 
 h3 {
     font-size: 16px !important;
 }
 
-p, span, label {
-    color: inherit;
+p {
+    color: var(--text-secondary);
 }
 
-small,
-.subtitle,
-.muted {
-    color: var(--muted) !important;
+small {
+    color: var(--text-muted);
 }
 
-/* ================= SIDEBAR ================= */
+.text-muted,
+.subtitle {
+    color: var(--text-muted) !important;
+}
 
+/* 05. SIDEBAR */
 .sidebar,
 aside,
 [class*="sidebar"] {
-    background: #0c0f14 !important;
-    border-right: 1px solid var(--line) !important;
+    background: var(--sidebar-bg) !important;
+    border-right: 1px solid var(--border) !important;
 }
 
-.sidebar a,
-aside a,
-[class*="sidebar"] a {
-    display: flex;
-    align-items: center;
-
-    color: #939ba7 !important;
-
-    padding: 11px 14px;
-    margin: 3px 8px;
-
-    border-radius: 5px !important;
+.nav-item {
+    color: var(--text-secondary) !important;
+    background: transparent !important;
     border: 1px solid transparent !important;
+    border-radius: 6px !important;
 
-    font-size: 12px;
-    font-weight: 500;
+    padding: 10px 13px !important;
+    margin: 3px 0 !important;
 
-    transition: .2s ease;
+    font-weight: 550;
+    transition: var(--transition);
 }
 
-.sidebar a:hover,
-aside a:hover,
-[class*="sidebar"] a:hover {
-    color: var(--white) !important;
-    background: #171b22 !important;
+.nav-item:hover {
+    background: var(--surface-2) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
 }
 
-.sidebar a.active,
-aside a.active,
-.sidebar .active,
-[class*="sidebar"] a.active {
-    color: var(--gold-light) !important;
-
-    background: var(--gold-dim) !important;
-
-    border-left: 2px solid var(--gold) !important;
-    border-radius: 3px !important;
+.nav-item.active {
+    background: var(--primary-glow) !important;
+    color: var(--primary-light) !important;
+    border-color: rgba(91, 157, 255, .18) !important;
+    box-shadow: inset 3px 0 0 var(--primary);
 }
 
-/* ================= TOP BAR ================= */
-
+/* 06. HEADER */
+.top-header,
 header,
-.topbar,
-[class*="header"] {
-    background: rgba(12,15,20,.96) !important;
-    border-bottom: 1px solid var(--line) !important;
+.topbar {
+    background: rgba(10, 17, 29, .94) !important;
+    border-bottom: 1px solid var(--border) !important;
+    backdrop-filter: blur(12px);
 }
 
-header h1,
-.topbar h1 {
-    font-weight: 650 !important;
+.page-heading {
+    color: var(--text) !important;
 }
 
-/* ================= MAIN CONTENT ================= */
+.page-heading p {
+    color: var(--text-secondary) !important;
+}
 
+/* 07. CONTENT LAYOUT */
 main,
 .main-content,
 .dashboard-content {
     background: transparent !important;
 }
 
+.dashboard-grid {
+    gap: 18px !important;
+}
+
 section {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 90px;
 }
 
-/* ================= PANEL DESIGN ================= */
-
-.card,
-.panel,
-.widget,
-.metric-card,
-.stat-card,
-.chart-card,
-[class*="card"] {
-    background: var(--surface) !important;
-
-    border: 1px solid var(--line) !important;
-    border-radius: var(--radius) !important;
-
-    box-shadow: none !important;
-
-    transition:
-        border-color .2s ease,
-        background .2s ease;
-}
-
-.card:hover,
-.panel:hover,
-.widget:hover,
-.metric-card:hover,
-.stat-card:hover,
-.chart-card:hover {
-    background: var(--surface-2) !important;
-    border-color: rgba(198,169,107,.18) !important;
-    transform: none !important;
-}
-
-/* ================= KPI CARDS ================= */
-
-.metric-card,
-.stat-card {
+/* 08. KPI CARDS */
+.kpi-card {
     position: relative;
-    padding: 20px !important;
     overflow: hidden;
-}
-
-.metric-card::before,
-.stat-card::before {
-    content: "";
-    display: block;
-
-    position: absolute;
-    left: 0;
-    top: 0;
-
-    width: 100%;
-    height: 1px;
 
     background: linear-gradient(
-        90deg,
-        transparent,
-        var(--gold),
-        transparent
-    );
+        145deg,
+        var(--surface),
+        var(--bg-secondary)
+    ) !important;
 
-    opacity: .45;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+
+    box-shadow: var(--shadow) !important;
+
+    transition: border-color var(--transition);
 }
 
-.metric-card h2,
-.metric-card h3,
-.stat-card h2,
-.stat-card h3 {
-    color: var(--white) !important;
+.kpi-card:hover {
+    border-color: var(--border-hover) !important;
+    transform: none !important;
+    box-shadow: var(--shadow) !important;
 }
 
-.metric-card .value,
-.stat-card .value {
-    font-size: 30px !important;
-    font-weight: 650 !important;
-    letter-spacing: -1px;
-
-    color: var(--white) !important;
+.kpi-card h3,
+.kpi-card h4 {
+    color: var(--text-secondary) !important;
 }
 
-.metric-card p,
-.stat-card p {
-    color: var(--muted) !important;
+.kpi-card .value,
+.kpi-card .metric-value {
+    color: var(--text) !important;
+    font-size: 27px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.7px;
 }
 
-/* ================= GOLD DATA ACCENT ================= */
-
-.gold,
-.highlight,
-.primary-text {
-    color: var(--gold-light) !important;
+/* 09. PANELS */
+.panel,
+.performance-panel,
+.allocation-panel,
+.chart-panel,
+.card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow) !important;
 }
 
-.positive,
-.profit,
-.success {
-    color: var(--green) !important;
+.panel:hover,
+.card:hover {
+    border-color: rgba(91, 157, 255, .15) !important;
 }
 
-.negative,
-.loss,
-.danger {
-    color: var(--red) !important;
-}
-
-/* ================= NAVIGATION / TABS ================= */
-
-/* Main navigation rows */
-nav {
+/* 10. NAVIGATION TABS */
+.tabs,
+.tab-container,
+.tab-navigation {
     background: transparent !important;
-    border-color: var(--line) !important;
+    border-bottom: 1px solid var(--border) !important;
+    gap: 6px !important;
 }
 
-/* Tab-like buttons */
 .tabs button,
-.tab button,
 .tab-button,
-.nav-tabs button,
-nav button {
+.tab,
+.tab-container button {
     background: transparent !important;
+    color: var(--text-muted) !important;
 
     border: 0 !important;
-    border-bottom: 1px solid transparent !important;
+    border-bottom: 2px solid transparent !important;
     border-radius: 0 !important;
 
-    color: #858e9b !important;
-
-    padding: 12px 18px !important;
-
+    padding: 12px 17px !important;
     font-size: 12px !important;
     font-weight: 600 !important;
 
-    transition: .2s ease;
+    transition: var(--transition);
 }
 
 .tabs button:hover,
-.tab button:hover,
 .tab-button:hover,
-.nav-tabs button:hover,
-nav button:hover {
-    color: var(--white) !important;
-    background: rgba(255,255,255,.025) !important;
+.tab:hover,
+.tab-container button:hover {
+    color: var(--text) !important;
+    background: rgba(91, 157, 255, .04) !important;
 }
 
 .tabs button.active,
-.tab button.active,
 .tab-button.active,
-.nav-tabs button.active,
-nav button.active {
-    color: var(--gold-light) !important;
-
-    border-bottom: 2px solid var(--gold) !important;
-    background: transparent !important;
+.tab.active,
+.tab-container button.active {
+    color: var(--primary-light) !important;
+    border-bottom-color: var(--primary) !important;
+    background: var(--primary-glow) !important;
 }
 
-/* ================= BUTTONS ================= */
-
+/* 11. BUTTONS */
 button,
 .btn,
 .button {
-    background: #191e26 !important;
+    background: var(--surface-2) !important;
+    color: var(--text-secondary) !important;
 
-    color: var(--silver) !important;
-
-    border: 1px solid var(--line) !important;
-    border-radius: 5px !important;
-
-    padding: 9px 14px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 6px !important;
 
     font-size: 12px !important;
     font-weight: 600 !important;
 
+    padding: 9px 14px !important;
     box-shadow: none !important;
-    transition: .2s ease;
+
+    transition: var(--transition);
 }
 
 button:hover,
 .btn:hover,
 .button:hover {
-    background: #222933 !important;
-
-    color: var(--white) !important;
-
-    border-color: var(--line-gold) !important;
+    background: var(--surface-3) !important;
+    color: var(--text) !important;
+    border-color: var(--border-hover) !important;
     transform: translateY(-1px);
 }
 
 button:active {
-    transform: translateY(0);
+    transform: scale(.98);
 }
 
-/* Primary actions */
-button.primary,
+/* 12. PRIMARY ACTIONS */
 .btn-primary,
-button[class*="primary"] {
-    background: var(--gold) !important;
-    color: #101216 !important;
-
-    border-color: var(--gold) !important;
+button.primary,
+.primary-button {
+    background: var(--primary-dark) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-dark) !important;
 }
 
-button.primary:hover,
 .btn-primary:hover,
-button[class*="primary"]:hover {
-    background: var(--gold-light) !important;
+button.primary:hover,
+.primary-button:hover {
+    background: var(--primary) !important;
+    color: #ffffff !important;
 }
 
-/* ================= CHART PANELS ================= */
-
-.chart-card,
-.chart-container,
-.chart-wrapper {
-    background: var(--surface) !important;
-}
-
-canvas {
-    max-width: 100%;
-}
-
-/* ================= TABLES ================= */
-
+/* 13. TABLES */
 table {
     width: 100%;
-    border-collapse: collapse;
     background: var(--surface) !important;
+    border-collapse: collapse;
 }
 
 thead {
-    background: #191e26 !important;
+    background: var(--surface-2) !important;
 }
 
 th {
-    color: #9da5b1 !important;
-
+    color: var(--text-muted) !important;
     font-size: 10px !important;
-    font-weight: 650 !important;
-
-    letter-spacing: 1px;
+    font-weight: 700 !important;
     text-transform: uppercase;
+    letter-spacing: .8px;
 
-    padding: 13px !important;
-
-    border-bottom: 1px solid var(--line) !important;
+    padding: 13px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
 }
 
 td {
-    color: #d1d5dc !important;
+    color: var(--text-secondary) !important;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid rgba(148, 170, 201, .06) !important;
+}
 
-    padding: 12px 13px !important;
-
-    border-bottom: 1px solid rgba(255,255,255,.045) !important;
+tbody tr {
+    transition: background var(--transition);
 }
 
 tbody tr:hover {
-    background: #191e26 !important;
+    background: rgba(91, 157, 255, .045) !important;
 }
 
-/* ================= INPUTS ================= */
-
+/* 14. INPUTS */
 input,
 select,
 textarea {
-    background: #10141b !important;
-    color: var(--white) !important;
+    background: #0b1422 !important;
+    color: var(--text) !important;
 
-    border: 1px solid var(--line) !important;
-    border-radius: 5px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 6px !important;
 
     padding: 10px 12px !important;
-
     outline: none !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: var(--gold) !important;
-    box-shadow: 0 0 0 2px rgba(198,169,107,.07) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(91, 157, 255, .08) !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: #646d7a !important;
+    color: var(--text-muted) !important;
 }
 
-/* ================= BADGES ================= */
+/* 15. STATUS */
+.success,
+.positive,
+.profit {
+    color: var(--success) !important;
+}
 
+.warning,
+.moderate {
+    color: var(--warning) !important;
+}
+
+.danger,
+.negative,
+.loss {
+    color: var(--danger) !important;
+}
+
+/* 16. BADGES */
 .badge,
 .tag,
 .status {
-    border-radius: 4px !important;
-    padding: 5px 8px !important;
-
+    border-radius: 5px !important;
     font-size: 10px !important;
     font-weight: 650 !important;
+    padding: 5px 8px !important;
 }
 
 .badge-success,
-.status-success,
-.low-risk {
-    color: var(--green) !important;
-    background: rgba(119,198,161,.09) !important;
+.status-success {
+    color: var(--success) !important;
+    background: rgba(72, 201, 154, .08) !important;
 }
 
 .badge-warning,
-.status-warning,
-.medium-risk {
-    color: var(--gold-light) !important;
-    background: rgba(198,169,107,.09) !important;
+.status-warning {
+    color: var(--warning) !important;
+    background: rgba(233, 183, 93, .08) !important;
 }
 
 .badge-danger,
-.status-danger,
-.high-risk {
-    color: var(--red) !important;
-    background: rgba(215,123,130,.09) !important;
+.status-danger {
+    color: var(--danger) !important;
+    background: rgba(239, 113, 131, .08) !important;
 }
 
-/* ================= RISK METRICS ================= */
+/* 17. CHARTS */
+canvas {
+    max-width: 100%;
+}
 
+.chart-container,
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.chart-panel,
+.performance-panel,
+.allocation-panel {
+    background: var(--surface) !important;
+}
+
+/* 18. RISK SECTION */
 .risk-card,
 .risk-metric {
-    background: #151a21 !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 7px !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
 }
 
 .risk-card h3,
 .risk-metric h3 {
-    color: var(--silver) !important;
+    color: var(--text-secondary) !important;
 }
 
 .risk-score {
-    color: var(--gold-light) !important;
-    font-weight: 700 !important;
+    color: var(--primary-light) !important;
+    font-weight: 700;
 }
 
-/* ================= DIVIDERS ================= */
-
+/* 19. DIVIDERS */
 hr {
-    border: none !important;
-    border-top: 1px solid var(--line) !important;
+    border: 0 !important;
+    border-top: 1px solid var(--border) !important;
 }
 
-/* ================= SCROLLBAR ================= */
-
+/* 20. SCROLLBAR */
 ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #0c0f14;
+    background: var(--bg-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #333943;
-    border-radius: 5px;
+    background: #26364d;
+    border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #555e6b;
+    background: #3d5675;
 }
 
-/* ================= ANIMATION ================= */
-
-@keyframes institutionalFade {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
+/* 21. RESPONSIVE */
+@media (max-width: 1000px) {
+    h1 {
+        font-size: 25px !important;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    .dashboard-grid {
+        gap: 12px !important;
     }
 }
-
-main > section {
-    animation: institutionalFade .3s ease both;
-}
-
-/* ================= MOBILE ================= */
 
 @media (max-width: 768px) {
-
     body {
-        font-size: 12px !important;
+        font-size: 12px;
     }
 
     h1 {
@@ -558,17 +510,23 @@ main > section {
         font-size: 19px !important;
     }
 
-    .metric-card .value,
-    .stat-card .value {
-        font-size: 25px !important;
+    .kpi-card .value,
+    .kpi-card .metric-value {
+        font-size: 23px !important;
     }
 
-    nav,
     .tabs,
-    .tab-list,
-    .nav-tabs {
+    .tab-container,
+    .tab-navigation {
         overflow-x: auto;
         white-space: nowrap;
+    }
+
+    .tabs button,
+    .tab-button,
+    .tab {
+        padding: 10px 12px !important;
+        font-size: 11px !important;
     }
 
     th,
@@ -576,26 +534,16 @@ main > section {
         padding: 9px !important;
         font-size: 11px !important;
     }
-
-    .card,
-    .metric-card,
-    .chart-card {
-        border-radius: 6px !important;
-    }
-
 }
 
-/* ================= SMALL MOBILE ================= */
-
 @media (max-width: 480px) {
-
     h1 {
         font-size: 21px !important;
     }
 
-    .metric-card .value,
-    .stat-card .value {
-        font-size: 22px !important;
+    .kpi-card .value,
+    .kpi-card .metric-value {
+        font-size: 21px !important;
     }
 
     button,
@@ -603,5 +551,21 @@ main > section {
     .button {
         padding: 8px 10px !important;
     }
+}
 
+/* 22. ACCESSIBILITY */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
    }
